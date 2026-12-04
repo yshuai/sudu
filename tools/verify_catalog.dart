@@ -62,10 +62,14 @@ void main() {
     byId[id] = t;
     maxWeightByLevel[level] = maxWeightByLevel[level] == null
         ? weight
-        : (maxWeightByLevel[level]! < weight ? weight : maxWeightByLevel[level]!);
+        : (maxWeightByLevel[level]! < weight
+              ? weight
+              : maxWeightByLevel[level]!);
     minWeightByLevel[level] = minWeightByLevel[level] == null
         ? weight
-        : (minWeightByLevel[level]! > weight ? weight : minWeightByLevel[level]!);
+        : (minWeightByLevel[level]! > weight
+              ? weight
+              : minWeightByLevel[level]!);
   }
 
   for (var level = 1; level < 8; level++) {

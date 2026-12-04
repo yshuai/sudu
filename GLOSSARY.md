@@ -31,6 +31,8 @@
 
 ## 解题技巧
 
+完整技巧清单（27 个 ID、level、weight、v1 实现标记）见 [`docs/design/technique-catalog.md`](docs/design/technique-catalog.md)；本表只收常用术语。
+
 | 术语 | 英文标识 | 定义 |
 | --- | --- | --- |
 | 唯一余数 | `naked single` | 某格候选只剩一个数字。 |
