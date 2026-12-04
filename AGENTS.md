@@ -4,9 +4,9 @@ Flutter（Web + Android）数独应用 + 教练引擎：技巧级提示、个人
 
 ## 当前状态
 
-- 2026-12-04：仓库初始化完成，尚无运行代码。
-- 本机工具链：Node 已装；**Flutter SDK / Dart SDK 未安装**，Android SDK 未安装。动手写 Flutter 代码前先确认这三项。
-- 规划见 [`README.md`](README.md)，术语见 [`GLOSSARY.md`](GLOSSARY.md)，决策见 [`docs/adr/`](docs/adr/)。
+- 2026-12-05：仓库、文档与技巧清单 v1 已就绪，尚无引擎代码。
+- 本机工具链：Node、Dart SDK 3.14.2 已装；**Flutter SDK 未安装**，Android SDK 未安装。动手写 Flutter 代码前先确认这两项。
+- 规划见 [`README.md`](README.md)，术语见 [`GLOSSARY.md`](GLOSSARY.md)，技巧清单见 [`docs/design/`](docs/design/)，决策见 [`docs/adr/`](docs/adr/)。
 
 ## 计划结构
 
@@ -15,6 +15,7 @@ app/                     Flutter 客户端（web + android 同一代码库）
 packages/sudu_engine/    纯 Dart 引擎：盘面、生成、技巧阶梯、评级、提示
 docs/agents/             agent 配置（issue tracker / triage / domain）
 docs/adr/                架构决策记录
+docs/design/             技巧清单与评级口径（v1 已冻结）
 docs/research/           调研笔记
 ```
 
@@ -27,15 +28,15 @@ docs/research/           调研笔记
 - API key 只放在服务端代理，客户端永不内嵌。
 - 成本护栏：单用户单日 AI 调用上限、按状态哈希缓存、无 key 时全功能可用（本地模式）。
 - 术语使用 `GLOSSARY.md` 的定义，不自行发明同义词。
+- 技巧清单 v1 已冻结（`docs/design/technique-catalog.v1.json`）：改 `level` / `weight` 必须新增 ADR，改清单后跑 `dart tools/verify_catalog.dart`。
 - 动工前先读 `GLOSSARY.md` 和相关 ADR；若产出与 ADR 冲突，显式指出而不是悄悄绕过。
 
 ## 常用命令
 
-工具链安装后补全。预期：
-
 ```bash
-dart test                                   # packages/sudu_engine
-flutter test                                # app
+dart tools/verify_catalog.dart               # 校验技巧清单（当前可用）
+dart test                                   # packages/sudu_engine（尚未创建）
+flutter test                                # app（尚未创建）
 flutter run -d chrome                       # web 调试
 flutter build apk --release                 # android
 ```

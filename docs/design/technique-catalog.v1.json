@@ -1,0 +1,364 @@
+{
+  "version": "1.0.0",
+  "frozenAt": "2026-12-05",
+  "scope": "classic 9x9 sudoku",
+  "levels": {
+    "min": 1,
+    "max": 8,
+    "note": "level 用于 UI 分档与提示顺序；weight 为连续难度权重。"
+  },
+  "families": {
+    "basic": "基础扫描",
+    "intersection": "交叉排除",
+    "subset": "子集",
+    "fish": "鱼",
+    "single_digit_pattern": "单数图案",
+    "uniqueness": "唯一性",
+    "bivalue": "双值链",
+    "chain": "链",
+    "fallback": "兜底"
+  },
+  "techniques": [
+    {
+      "id": "full_house",
+      "zh": "满屋",
+      "en": "Full House",
+      "family": "basic",
+      "level": 1,
+      "weight": 0.8,
+      "v1": true,
+      "action": "place",
+      "rule": "单元已有 8 格数字时，填最后一格。"
+    },
+    {
+      "id": "hidden_single",
+      "zh": "隐性唯一数",
+      "en": "Hidden Single",
+      "family": "basic",
+      "level": 1,
+      "weight": 1.0,
+      "v1": true,
+      "action": "place",
+      "rule": "某数字在一个单元里只剩一个可放位置。"
+    },
+    {
+      "id": "naked_single",
+      "zh": "唯一余数",
+      "en": "Naked Single",
+      "family": "basic",
+      "level": 1,
+      "weight": 1.2,
+      "v1": true,
+      "action": "place",
+      "rule": "某格只剩一个候选。"
+    },
+    {
+      "id": "pointing",
+      "zh": "宫区锁定",
+      "en": "Pointing",
+      "family": "intersection",
+      "level": 2,
+      "weight": 2.0,
+      "v1": true,
+      "action": "eliminate",
+      "rule": "宫内某数字的候选全在同一行/列，排除该行/列在宫外的该数字。"
+    },
+    {
+      "id": "claiming",
+      "zh": "行列锁定",
+      "en": "Claiming",
+      "family": "intersection",
+      "level": 2,
+      "weight": 2.0,
+      "v1": true,
+      "action": "eliminate",
+      "rule": "行/列内某数字的候选全在同一宫，排除该宫在行/列外的该数字。"
+    },
+    {
+      "id": "naked_pair",
+      "zh": "显性数对",
+      "en": "Naked Pair",
+      "family": "subset",
+      "level": 3,
+      "weight": 3.0,
+      "v1": true,
+      "action": "eliminate",
+      "rule": "同单元两格候选完全相同且只有两个，排除同单元其他格的这两数。"
+    },
+    {
+      "id": "hidden_pair",
+      "zh": "隐性数对",
+      "en": "Hidden Pair",
+      "family": "subset",
+      "level": 3,
+      "weight": 3.2,
+      "v1": true,
+      "action": "eliminate",
+      "rule": "同单元两数字只出现在同两格，排除这两格的其他候选。"
+    },
+    {
+      "id": "naked_triple",
+      "zh": "显性三数组",
+      "en": "Naked Triple",
+      "family": "subset",
+      "level": 3,
+      "weight": 3.4,
+      "v1": true,
+      "action": "eliminate",
+      "rule": "同单元三格候选并集恰为三个数字，排除同单元其他格这三数。"
+    },
+    {
+      "id": "hidden_triple",
+      "zh": "隐性三数组",
+      "en": "Hidden Triple",
+      "family": "subset",
+      "level": 3,
+      "weight": 3.6,
+      "v1": true,
+      "action": "eliminate",
+      "rule": "同单元三数字只出现在同三格，排除这三格的其他候选。"
+    },
+    {
+      "id": "naked_quad",
+      "zh": "显性四数组",
+      "en": "Naked Quad",
+      "family": "subset",
+      "level": 4,
+      "weight": 4.0,
+      "v1": false,
+      "action": "eliminate",
+      "rule": "同单元四格候选并集恰为四个数字，排除同单元其他格这四数。"
+    },
+    {
+      "id": "hidden_quad",
+      "zh": "隐性四数组",
+      "en": "Hidden Quad",
+      "family": "subset",
+      "level": 4,
+      "weight": 4.2,
+      "v1": false,
+      "action": "eliminate",
+      "rule": "同单元四数字只出现在同四格，排除这四格的其他候选。"
+    },
+    {
+      "id": "x_wing",
+      "zh": "X-Wing",
+      "en": "X-Wing",
+      "family": "fish",
+      "level": 4,
+      "weight": 4.4,
+      "v1": true,
+      "action": "eliminate",
+      "rule": "数字 d 在两行各恰两候选且同处两列；从这两列其他格删 d。"
+    },
+    {
+      "id": "skyscraper",
+      "zh": "天桥",
+      "en": "Skyscraper",
+      "family": "single_digit_pattern",
+      "level": 4,
+      "weight": 4.6,
+      "v1": true,
+      "action": "eliminate",
+      "rule": "两行各只有两个 d 候选，一端同列（基座）；从同时看见两个塔顶的格删 d。"
+    },
+    {
+      "id": "two_string_kite",
+      "zh": "双线风筝",
+      "en": "Two-String Kite",
+      "family": "single_digit_pattern",
+      "level": 4,
+      "weight": 4.6,
+      "v1": true,
+      "action": "eliminate",
+      "rule": "一行与一列各只有两个 d 候选，一端同宫；从同时看见两个自由端的格删 d。"
+    },
+    {
+      "id": "bug_plus_one",
+      "zh": "BUG+1",
+      "en": "BUG+1",
+      "family": "uniqueness",
+      "level": 4,
+      "weight": 4.6,
+      "v1": false,
+      "action": "place",
+      "rule": "除一格三候选外其余未定格均双候选；填只出现一次的候选（依赖唯一解）。"
+    },
+    {
+      "id": "empty_rectangle",
+      "zh": "空矩形",
+      "en": "Empty Rectangle",
+      "family": "single_digit_pattern",
+      "level": 4,
+      "weight": 4.8,
+      "v1": false,
+      "action": "eliminate",
+      "rule": "某宫 d 候选只占一行与一列（空矩形），配合强链删数。"
+    },
+    {
+      "id": "unique_rectangle",
+      "zh": "唯一矩形",
+      "en": "Unique Rectangle",
+      "family": "uniqueness",
+      "level": 4,
+      "weight": 4.8,
+      "v1": true,
+      "action": "eliminate",
+      "rule": "两行两列四格形成 ab/ab/ab/abc 模式，据唯一解删 c（v1 先实现 Type 1/2）。"
+    },
+    {
+      "id": "swordfish",
+      "zh": "剑鱼",
+      "en": "Swordfish",
+      "family": "fish",
+      "level": 5,
+      "weight": 5.0,
+      "v1": true,
+      "action": "eliminate",
+      "rule": "d 在三行每行 2–3 候选且并集列数为 3；从这三列其他格删 d。"
+    },
+    {
+      "id": "xy_wing",
+      "zh": "XY-Wing",
+      "en": "XY-Wing",
+      "family": "bivalue",
+      "level": 5,
+      "weight": 5.2,
+      "v1": true,
+      "action": "eliminate",
+      "rule": "pivot {x,y} 与两 pincer {x,z}/{y,z} 互见；从同时看见两 pincer 的格删 z。"
+    },
+    {
+      "id": "jellyfish",
+      "zh": "水母",
+      "en": "Jellyfish",
+      "family": "fish",
+      "level": 5,
+      "weight": 5.4,
+      "v1": false,
+      "action": "eliminate",
+      "rule": "d 在四行每行 2–4 候选且并集列数为 4；从四列其他格删 d。"
+    },
+    {
+      "id": "w_wing",
+      "zh": "W-Wing",
+      "en": "W-Wing",
+      "family": "bivalue",
+      "level": 5,
+      "weight": 5.6,
+      "v1": false,
+      "action": "eliminate",
+      "rule": "两个相同双值格 {x,y} 由 x 的强链相连；从同时看见两格的格删 y。"
+    },
+    {
+      "id": "xyz_wing",
+      "zh": "XYZ-Wing",
+      "en": "XYZ-Wing",
+      "family": "bivalue",
+      "level": 5,
+      "weight": 5.8,
+      "v1": true,
+      "action": "eliminate",
+      "rule": "pivot {x,y,z} 与两 pincer {x,z}/{y,z} 互见；从同时看见三格的格删 z。"
+    },
+    {
+      "id": "x_chain",
+      "zh": "单数链",
+      "en": "X-Chain",
+      "family": "chain",
+      "level": 6,
+      "weight": 6.4,
+      "v1": false,
+      "action": "eliminate",
+      "rule": "单数字 d 的强弱链交替，两端为强链端；从同时看见两端的格删 d。"
+    },
+    {
+      "id": "xy_chain",
+      "zh": "双值链",
+      "en": "XY-Chain",
+      "family": "chain",
+      "level": 7,
+      "weight": 7.0,
+      "v1": false,
+      "action": "eliminate",
+      "rule": "双值格链相邻共享候选，首尾同候选 y；从同时看见首尾的格删 y。"
+    },
+    {
+      "id": "aic",
+      "zh": "交替推理链",
+      "en": "AIC",
+      "family": "chain",
+      "level": 7,
+      "weight": 7.4,
+      "v1": false,
+      "action": "mixed",
+      "rule": "任意候选的强弱交替链（含 group node），首尾同候选且为强链端时删数/填数。"
+    },
+    {
+      "id": "forcing_chain",
+      "zh": "强制链",
+      "en": "Forcing Chain",
+      "family": "chain",
+      "level": 8,
+      "weight": 8.4,
+      "v1": false,
+      "action": "mixed",
+      "rule": "对某双值格两候选分别假设，两分支同结论；据此填数或删数。"
+    },
+    {
+      "id": "guess",
+      "zh": "试数",
+      "en": "Guess",
+      "family": "fallback",
+      "level": 8,
+      "weight": 10.0,
+      "v1": false,
+      "action": "place",
+      "rule": "无逻辑步可用时假设填数；不计入掌握度，只标记题目需试数。"
+    }
+  ],
+  "rating": {
+    "scaleMax": 10.0,
+    "pathPolicy": "cheapest",
+    "hardStepThreshold": 4.0,
+    "hardStepPenalty": 0.1,
+    "hardStepPenaltyCap": 0.5,
+    "guessRating": 10.0,
+    "bands": [
+      { "id": "intro", "zh": "入门", "min": 0.0, "max": 1.5 },
+      { "id": "easy", "zh": "简单", "min": 1.5, "max": 2.5 },
+      { "id": "medium", "zh": "中等", "min": 2.5, "max": 3.8 },
+      { "id": "hard", "zh": "困难", "min": 3.8, "max": 5.2 },
+      { "id": "expert", "zh": "专家", "min": 5.2, "max": 7.0 },
+      { "id": "master", "zh": "大师", "min": 7.0, "max": 10.0 }
+    ]
+  },
+  "hints": {
+    "assistedFromLevel": 3,
+    "levels": [
+      { "level": 1, "zh": "技巧名", "detail": "技巧名 + 一句话定义" },
+      { "level": 2, "zh": "区域", "detail": "高亮单元 / 鱼线 / 链节点区域" },
+      { "level": 3, "zh": "候选", "detail": "高亮要删 / 要填的关键候选" },
+      { "level": 4, "zh": "动作", "detail": "完整动作：哪格填什么、删什么" },
+      { "level": 5, "zh": "解释", "detail": "完整推理解释与链路径" }
+    ]
+  },
+  "mastery": {
+    "priorAlpha": 1.0,
+    "priorBeta": 1.0,
+    "decayPerDay": 0.99,
+    "floor": 0.1,
+    "weakThreshold": 0.45,
+    "weakMinExposure": 5,
+    "strongThreshold": 0.8,
+    "successWindowSeconds": 90
+  },
+  "drill": {
+    "targetWeightMargin": 1.0,
+    "desiredSuccessMin": 0.6,
+    "desiredSuccessMax": 0.75,
+    "intervalsDays": [1, 3, 7, 21],
+    "retireAfterStreak": 3,
+    "maxWeakSpotsPerSession": 2
+  }
+}

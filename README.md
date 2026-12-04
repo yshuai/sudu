@@ -39,6 +39,7 @@ Flutter 单代码库覆盖 **Web + Android**，核心引擎为纯 Dart，可离�
 ## 路线图
 
 - [x] 仓库、文档与 agent 配置
+- [x] 技巧清单与评级口径 v1（[`docs/design/`](docs/design/)）
 - [ ] `sudu_engine`：盘面模型、唯一解计数、合法性校验
 - [ ] `sudu_engine`：技巧阶梯与难度评级
 - [ ] `sudu_engine`：按技巧定向的生成器与分层提示
@@ -57,13 +58,15 @@ app/                     Flutter 客户端（web + android）
 packages/sudu_engine/    纯 Dart 引擎（不依赖 Flutter）
 docs/agents/             agent 配置
 docs/adr/                架构决策
+docs/design/             技巧清单与评级口径
 docs/research/           调研笔记
 GLOSSARY.md              领域词汇表
 ```
 
 ## 开发环境
 
-- Flutter SDK（含 Dart）、Android SDK、Chrome：**尚未在本机安装**。
+- Dart SDK 3.14.2：已安装（`dart tools/verify_catalog.dart` 可直接跑）。
+- Flutter SDK、Android SDK、Chrome：**尚未在本机安装**。
 - 引擎包可用 `dart test` 单独测试，不依赖模拟器。
 
 ## 许可
