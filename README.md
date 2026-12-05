@@ -40,6 +40,7 @@ Flutter 单代码库覆盖 **Web + Android**，核心引擎为纯 Dart，可离�
 
 - [x] 仓库、文档与 agent 配置
 - [x] 技巧清单与评级口径 v1（[`docs/design/`](docs/design/)）
+- [x] 方法论 v0.1：通用内核 + 六段闭环（[`docs/methodology/`](docs/methodology/)）
 - [ ] `sudu_engine`：盘面模型、唯一解计数、合法性校验
 - [ ] `sudu_engine`：技巧阶梯与难度评级
 - [ ] `sudu_engine`：按技巧定向的生成器与分层提示
@@ -59,6 +60,7 @@ packages/sudu_engine/    纯 Dart 引擎（不依赖 Flutter）
 docs/agents/             agent 配置
 docs/adr/                架构决策
 docs/design/             技巧清单与评级口径
+docs/methodology/        通用方法论（内核 / 闭环 / 策略 / 迁移）
 docs/research/           调研笔记
 GLOSSARY.md              领域词汇表
 ```

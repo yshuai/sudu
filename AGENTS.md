@@ -4,7 +4,7 @@ Flutter（Web + Android）数独应用 + 教练引擎：技巧级提示、个人
 
 ## 当前状态
 
-- 2026-12-05：仓库、文档与技巧清单 v1 已就绪，尚无引擎代码。
+- 2026-12-05：仓库、技巧清单 v1 与方法论 v0.1 已就绪，尚无引擎代码。
 - 本机工具链：Node、Dart SDK 3.14.2 已装；**Flutter SDK 未安装**，Android SDK 未安装。动手写 Flutter 代码前先确认这两项。
 - 规划见 [`README.md`](README.md)，术语见 [`GLOSSARY.md`](GLOSSARY.md)，技巧清单见 [`docs/design/`](docs/design/)，决策见 [`docs/adr/`](docs/adr/)。
 
@@ -16,6 +16,7 @@ packages/sudu_engine/    纯 Dart 引擎：盘面、生成、技巧阶梯、评�
 docs/agents/             agent 配置（issue tracker / triage / domain）
 docs/adr/                架构决策记录
 docs/design/             技巧清单与评级口径（v1 已冻结）
+docs/methodology/        通用方法论：内核、闭环、策略、迁移
 docs/research/           调研笔记
 ```
 
@@ -29,6 +30,7 @@ docs/research/           调研笔记
 - 成本护栏：单用户单日 AI 调用上限、按状态哈希缓存、无 key 时全功能可用（本地模式）。
 - 术语使用 `GLOSSARY.md` 的定义，不自行发明同义词。
 - 技巧清单 v1 已冻结（`docs/design/technique-catalog.v1.json`）：改 `level` / `weight` 必须新增 ADR，改清单后跑 `dart tools/verify_catalog.dart`。
+- 方法论文档与数独实例分离：内核概念写 `docs/methodology/`，数独实现写 `docs/design/`；不要把「宫 / 候选数 / 技巧」写进内核文档。
 - 动工前先读 `GLOSSARY.md` 和相关 ADR；若产出与 ADR 冲突，显式指出而不是悄悄绕过。
 
 ## 常用命令
